@@ -7,8 +7,9 @@ b64 = lambda p, m: f"data:{m};base64," + base64.b64encode(open(p, "rb").read()).
 # (piece, animation, delay seconds)
 SPEC = {
  1: [("t1","zoom",.35),("baz","left",1.0),("plus","pop",1.45),("nv","right",1.0),("pill","wipec",1.9)],
- 2: [("logo","logo",.2),("title","wipe",.45),("photo","rise",.8),("photob","rise",.8),("p1","up",1.25),("p2","up",1.45),
-     ("marcas","fade",1.75),("l1","pop2",1.95),("l2","pop2",2.05),("l3","pop2",2.15),("l4","pop2",2.25),("l5","pop2",2.35),("l6","pop2",2.45)],
+ 2: [("logo","logo",.2),("title","wipe",.45),("photo","rise",.75),("photob","rise",.75),("p1","wipe",1.2),("p2","wipe",1.5),
+     ("marcas","spread",1.9)]
+    + [(f"l{k}","pop2",2.25+i*.12) for i, k in enumerate([1,5,2,6,3,7,4,8])],
  3: [("logo","logo",.2),("title","wipe",.45),("c1","up",.85),("a1","wipe",1.35),("c2","up",1.5),("a2","wipe",2.0),("c3","up",2.15)],
  4: [("logo","logo",.2),("title","wipe",.45),("sub","wipe",.7)]
     + sum([[(f"c{i+1}","up",1.0+i*.22)] + ([(f"a{i+1}","wipe",1.12+i*.22)] if i < 7 else []) for i in range(8)], [])
